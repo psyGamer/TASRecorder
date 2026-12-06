@@ -22,6 +22,10 @@
         <MSBuildAllProjects>true</MSBuildAllProjects>
     </PropertyGroup>
 
+    <PropertyGroup>
+        <PathMap>$(MSBuildProjectDirectory)=TASRecorder/</PathMap>
+    </PropertyGroup>
+
     <ItemGroup>
         <PackageReference Include="CelesteAnalyzer" Version="*" />
         <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all"/>

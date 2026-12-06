@@ -36,43 +36,43 @@ internal static class FFmpegLoader {
     private const string SwscaleVersion = "10";
 
     #region OS Specific Configuration
-    private const string DownloadURL_Windows = "https://nightly.link/psyGamer/TASRecorder/actions/runs/44617589657/ffmpeg-win-x86_64.zip.zip";
-    private const string DownloadURL_Linux = "https://nightly.link/psyGamer/TASRecorder/actions/runs/44617589657/ffmpeg-linux-x86_64.zip.zip";
-    private const string DownloadURL_MacOS = "https://nightly.link/psyGamer/TASRecorder/actions/runs/44617589657/ffmpeg-osx-x86_64.zip.zip";
+    private const string DownloadURL_Windows = "https://github.com/psyGamer/TASRecorder/releases/download/1.7.0/ffmpeg-win-x86_64.zip";
+    private const string DownloadURL_Linux = "https://github.com/psyGamer/TASRecorder/releases/download/1.7.0/ffmpeg-linux-x86_64.zip";
+    private const string DownloadURL_MacOS = "https://github.com/psyGamer/TASRecorder/releases/download/1.7.0/ffmpeg-osx-x86_64.zip";
 
-    private const string ZipHash_Windows = "d9933b340129a1c676734b998b70e743";
-    private const string ZipHash_Linux = "a4a2930a5ee18c8661463b2a4745784a";
-    private const string ZipHash_MacOS = "85634d33e64b399fc51f7ca2683c49f3";
+    private const string ZipHash_Windows = "fa96d8c1d66bcd6317f6170bf91d96ed";
+    private const string ZipHash_Linux = "65f61f02f4488d3f20002ae30109f5da";
+    private const string ZipHash_MacOS = "c45dae9759d96271bddf6a58f23e09f5";
 
     private static readonly (string FileName, string FileHash)[] CacheFiles_Windows = [
-        ($"{FFmpegName}.exe",                         "9e2d528497d537cd4be7806bf204ec04"),
-        ($"{AvcodecName}-{AvcodecVersion}.dll",       "3e245a7d17463c7a1405eb6d64ba5773"),
-        ($"{AvdeviceName}-{AvdeviceVersion}.dll",     "6ef903dafca842b2e383cf1b6232efea"),
-        ($"{AvfilterName}-{AvfilterVersion}.dll",     "26f7f0fcfff46dd2c4150d1a42f11dbc"),
-        ($"{AvformatName}-{AvformatVersion}.dll",     "e2feb8fd1eee9dadbe8c1d6179879d95"),
-        ($"{AvutilName}-{AvutilVersion}.dll",         "c647df910280084145890e748fb692eb"),
-        ($"{SwresampleName}-{SwresampleVersion}.dll", "99da4a5136fc43caf39f163a1589bdcd"),
-        ($"{SwscaleName}-{SwscaleVersion}.dll",       "a388a4e409ee66ef3127fd0bec734dfb"),
+        ($"{FFmpegName}.exe",                         "9f6b798e26779a3f187840277b7e82eb"),
+        ($"{AvcodecName}-{AvcodecVersion}.dll",       "154fa687f21899f65caeab039df92b1b"),
+        ($"{AvdeviceName}-{AvdeviceVersion}.dll",     "21e7212e46f979cd69aad51344c9081e"),
+        ($"{AvfilterName}-{AvfilterVersion}.dll",     "5d93de78e52b2363ff134911bde00033"),
+        ($"{AvformatName}-{AvformatVersion}.dll",     "83bc44a2864c366ac6d61e3fac25bf92"),
+        ($"{AvutilName}-{AvutilVersion}.dll",         "82ffb02dc65637953129f8d27d04546e"),
+        ($"{SwresampleName}-{SwresampleVersion}.dll", "0f5581bdf7dbc8a6880bdea1a7cdf1da"),
+        ($"{SwscaleName}-{SwscaleVersion}.dll",       "b13a27b07d06cc9070000ca6e72f0bbf"),
     ];
     private static readonly (string FileName, string FileHash)[] CacheFiles_Linux = [
-        ($"{FFmpegName}",                               "c03a932c9687e6dfe7ebdc704b0060c2"),
-        ($"lib{AvcodecName}.so.{AvcodecVersion}",       "b9d9ac00aa8f62ea7512dc8dbec7a85c"),
-        ($"lib{AvdeviceName}.so.{AvdeviceVersion}",     "2febd9e9c069e2baa00da6257387316f"),
-        ($"lib{AvfilterName}.so.{AvfilterVersion}",     "eb046d5aa8355f5480322c542bb2fea0"),
-        ($"lib{AvformatName}.so.{AvformatVersion}",     "f7b4a45d6c6913b1287d635ea21da38c"),
-        ($"lib{AvutilName}.so.{AvutilVersion}",         "cc7f1cdc192a9999df6a17e8d4bc41f4"),
-        ($"lib{SwresampleName}.so.{SwresampleVersion}", "fe34abc33a80ed3d448b10d3d07602a1"),
-        ($"lib{SwscaleName}.so.{SwscaleVersion}",       "cb7285edd12e0ac4c6298764ef15b2cc"),
+        ($"{FFmpegName}",                               "593a50aa74f19dbac85b5402d4357390"),
+        ($"lib{AvcodecName}.so.{AvcodecVersion}",       "027f2f5190f766d1ecbe80f1fbcf9e0e"),
+        ($"lib{AvdeviceName}.so.{AvdeviceVersion}",     "82cd7d4d1ef39283bf2465e2504c3eb1"),
+        ($"lib{AvfilterName}.so.{AvfilterVersion}",     "1f6fc7c3c3731e6e3da303f1405c8538"),
+        ($"lib{AvformatName}.so.{AvformatVersion}",     "d5c7c15bf3e8b82c3dfb3bc853a451d0"),
+        ($"lib{AvutilName}.so.{AvutilVersion}",         "7a9ee2c25b32529b93eb0b130e0e4844"),
+        ($"lib{SwresampleName}.so.{SwresampleVersion}", "cfcabf55e807f7465710c8d0dde9676e"),
+        ($"lib{SwscaleName}.so.{SwscaleVersion}",       "df4175f2b0190a9c035103810933ac3c"),
     ];
     private static readonly (string FileName, string FileHash)[] CacheFiles_MacOS = [
-        ($"{FFmpegName}",                                  "1ef6da1cd0592808aa2a69c9502d5234"),
-        ($"lib{AvcodecName}.{AvcodecVersion}.dylib",       "ab64f02da4d12009a5031823d5c8de5a"),
-        ($"lib{AvdeviceName}.{AvdeviceVersion}.dylib",     "c1f3d9dd529f886fcb0e05119b13fca9"),
-        ($"lib{AvfilterName}.{AvfilterVersion}.dylib",     "bb7da354b9f73cfd777bd4abd68e8da3"),
-        ($"lib{AvformatName}.{AvformatVersion}.dylib",     "29734069f06ac014981853d52f2d6081"),
-        ($"lib{AvutilName}.{AvutilVersion}.dylib",         "d834d0f53fea3849c91db3be845f8ff3"),
-        ($"lib{SwresampleName}.{SwresampleVersion}.dylib", "2e51e529ca3917e8ce59ec5c1969204b"),
-        ($"lib{SwscaleName}.{SwscaleVersion}.dylib",       "a38974225c8787017e21c82e282dc9ac"),
+        ($"{FFmpegName}",                                  "9922ad0965cdb06d329f4674d7f339c1"),
+        ($"lib{AvcodecName}.{AvcodecVersion}.dylib",       "9aa690db215368ad6549f970aae695de"),
+        ($"lib{AvdeviceName}.{AvdeviceVersion}.dylib",     "4522e669f61eb33014c84d847d547a45"),
+        ($"lib{AvfilterName}.{AvfilterVersion}.dylib",     "33cd7cd32d916c0c9df2ac4257162a5a"),
+        ($"lib{AvformatName}.{AvformatVersion}.dylib",     "cd1c74281d555a4f97a1c86f5c321195"),
+        ($"lib{AvutilName}.{AvutilVersion}.dylib",         "c0efbce6b1fb63c00a0e4890e1e63b59"),
+        ($"lib{SwresampleName}.{SwresampleVersion}.dylib", "f44f5debabd3577685014e023d53e096"),
+        ($"lib{SwscaleName}.{SwscaleVersion}.dylib",       "999bae317bd15ebbf9738b391ad36beb"),
     ];
 
     private static string DownloadPath_Windows => Path.Combine(InstallPath, "ffmpeg-win-x86_64.zip");
@@ -363,7 +363,7 @@ internal static class FFmpegLoader {
             string targetHash = CacheFiles[fileIndex].Item2;
 
             using var fs = File.OpenRead(Path.Combine(InstallPath, file));
-            string actualHash = BitConverter.ToString(md5.ComputeHash(fs)).Replace("-", "").ToLower();
+            string actualHash = BitConverter.ToString(md5.ComputeHash(fs)).Replace("-", "").ToLowerInvariant();
 
             if (!targetHash.Equals(actualHash, StringComparison.OrdinalIgnoreCase)) {
                 Log.Debug($"Invalid checksum for file '{file}': Expected {targetHash}, got {actualHash}");
@@ -417,7 +417,7 @@ internal static class FFmpegLoader {
 
             // Verify downloaded .zip
             using (var fs = File.OpenRead(DownloadPath)) {
-                string hash = BitConverter.ToString(md5.ComputeHash(fs)).Replace("-", "").ToLower();
+                string hash = BitConverter.ToString(md5.ComputeHash(fs)).Replace("-", "").ToLowerInvariant();
                 if (!ZipHash.Equals(hash, StringComparison.OrdinalIgnoreCase)) {
                     Log.Error($"Installing FFmpeg failed - Invalid checksum for ZIP file: Expected {ZipHash}, got {hash}");
                     return false;
@@ -436,7 +436,7 @@ internal static class FFmpegLoader {
             // Verify downloaded files
             foreach (var library in CacheFiles) {
                 using var fs = File.OpenRead(Path.Combine(InstallPath, library.FileName));
-                string hash = BitConverter.ToString(md5.ComputeHash(fs)).Replace("-", "").ToLower();
+                string hash = BitConverter.ToString(md5.ComputeHash(fs)).Replace("-", "").ToLowerInvariant();
                 if (!library.FileHash.Equals(hash, StringComparison.OrdinalIgnoreCase)) {
                     Log.Error($"Installing FFmpeg failed - Invalid checksum for {library.FileName}: Expected {library.FileHash}, got {hash}");
                     return false;
