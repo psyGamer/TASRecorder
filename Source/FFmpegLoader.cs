@@ -36,9 +36,9 @@ internal static class FFmpegLoader {
     private const string SwscaleVersion = "10";
 
     #region OS Specific Configuration
-    private const string DownloadURL_Windows = "https://github.com/psyGamer/TASRecorder/releases/download/1.7.0/ffmpeg-win-x86_64.zip";
-    private const string DownloadURL_Linux = "https://github.com/psyGamer/TASRecorder/releases/download/1.7.0/ffmpeg-linux-x86_64.zip";
-    private const string DownloadURL_MacOS = "https://github.com/psyGamer/TASRecorder/releases/download/1.7.0/ffmpeg-osx-x86_64.zip";
+    private const string DownloadURL_Windows = "https://github.com/psyGamer/TASRecorder/releases/download/1.8.0/ffmpeg-win-x86_64.zip";
+    private const string DownloadURL_Linux = "https://github.com/psyGamer/TASRecorder/releases/download/1.8.0/ffmpeg-linux-x86_64.zip";
+    private const string DownloadURL_MacOS = "https://github.com/psyGamer/TASRecorder/releases/download/1.8.0/ffmpeg-osx-x86_64.zip";
 
     private const string ZipHash_Windows = "fa96d8c1d66bcd6317f6170bf91d96ed";
     private const string ZipHash_Linux = "65f61f02f4488d3f20002ae30109f5da";
